@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mi Perfil</string>
+    <string name="camera_permission_title">Permiso requerido</string>
+    <string name="camera_permission_reason">La app necesita permiso de cámara para simular la fotografía de tu perfil.</string>
+    <string name="camera_permission_granted">Permiso de cámara concedido. Foto lista para el perfil.</string>
+    <string name="camera_permission_denied">No se puede acceder a la cámara sin el permiso correspondiente.</string>
+    <string name="accept">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="required_field">Este campo es obligatorio</string>
+    <string name="invalid_email">Ingresa un correo válido</string>
+    <string name="invalid_phone">Ingresa solo números, de 8 a 15 dígitos</string>
+    <string name="invalid_date">Usa el formato dd/mm/aaaa</string>
+    <string name="correct_form_errors">Revisa los datos marcados antes de continuar</string>
+</resources>
