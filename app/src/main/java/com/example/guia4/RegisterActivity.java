@@ -6,7 +6,6 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,8 +42,8 @@ public class RegisterActivity extends AppCompatActivity {
         edtBirthDate = findViewById(R.id.edtBirthDate);
         edtAddress = findViewById(R.id.edtAddress);
         txtCameraStatus = findViewById(R.id.txtCameraStatus);
-        Button btnTakePhoto = findViewById(R.id.btnTakePhoto);
-        Button btnSave = findViewById(R.id.btnSave);
+        TextView btnTakePhoto = findViewById(R.id.btnTakePhoto);
+        TextView btnSave = findViewById(R.id.btnSave);
 
         btnTakePhoto.setOnClickListener(view -> requestCameraPermission());
         btnSave.setOnClickListener(view -> saveProfile());

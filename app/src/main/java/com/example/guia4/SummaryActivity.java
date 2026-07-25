@@ -2,7 +2,6 @@ package com.example.guia4;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,8 +25,8 @@ public class SummaryActivity extends AppCompatActivity {
         setText(R.id.txtSummaryBirthDate, getIntent().getStringExtra(EXTRA_BIRTH_DATE));
         setText(R.id.txtSummaryAddress, getIntent().getStringExtra(EXTRA_ADDRESS));
 
-        Button btnHome = findViewById(R.id.btnHome);
-        Button btnNewProfile = findViewById(R.id.btnNewProfile);
+        TextView btnHome = findViewById(R.id.btnHome);
+        TextView btnNewProfile = findViewById(R.id.btnNewProfile);
 
         btnHome.setOnClickListener(view -> {
             Intent intent = new Intent(this, MainActivity.class);

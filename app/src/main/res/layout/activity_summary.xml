@@ -60,25 +60,31 @@
                 android:layout_marginBottom="0dp" />
         </LinearLayout>
 
-        <Button
+        <TextView
             android:id="@+id/btnHome"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="22dp"
             android:background="@drawable/button_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:text="Regresar al inicio"
-            android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold" />
 
-        <Button
+        <TextView
             android:id="@+id/btnNewProfile"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="10dp"
             android:background="@drawable/button_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:text="Nuevo perfil"
-            android:textAllCaps="false"
             android:textColor="@color/profile_primary"
             android:textStyle="bold" />
     </LinearLayout>

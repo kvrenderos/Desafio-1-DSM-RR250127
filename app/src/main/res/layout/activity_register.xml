@@ -100,26 +100,32 @@
                 android:textColor="@color/profile_muted"
                 android:textSize="14sp" />
 
-            <Button
+            <TextView
                 android:id="@+id/btnTakePhoto"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/button_outline"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground"
+                android:gravity="center"
                 android:text="Tomar foto"
-                android:textAllCaps="false"
                 android:textColor="@color/profile_primary"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <Button
+        <TextView
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="20dp"
             android:background="@drawable/button_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:text="Guardar"
-            android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold" />
