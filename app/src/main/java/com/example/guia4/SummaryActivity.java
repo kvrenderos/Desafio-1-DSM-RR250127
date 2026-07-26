@@ -1,7 +1,9 @@
 package com.example.guia4;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +15,7 @@ public class SummaryActivity extends AppCompatActivity {
     public static final String EXTRA_PHONE = "extra_phone";
     public static final String EXTRA_BIRTH_DATE = "extra_birth_date";
     public static final String EXTRA_ADDRESS = "extra_address";
+    public static final String EXTRA_IMAGE_URI = "extra_image_uri";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +27,13 @@ public class SummaryActivity extends AppCompatActivity {
         setText(R.id.txtSummaryPhone, getIntent().getStringExtra(EXTRA_PHONE));
         setText(R.id.txtSummaryBirthDate, getIntent().getStringExtra(EXTRA_BIRTH_DATE));
         setText(R.id.txtSummaryAddress, getIntent().getStringExtra(EXTRA_ADDRESS));
+
+        ImageView imgProfile = findViewById(R.id.imgSummaryProfile);
+        String imageUriString = getIntent().getStringExtra(EXTRA_IMAGE_URI);
+        if (imageUriString != null) {
+            imgProfile.setImageURI(Uri.parse(imageUriString));
+            imgProfile.setPadding(0, 0, 0, 0); // Remove padding if image is set
+        }
 
         TextView btnHome = findViewById(R.id.btnHome);
         TextView btnNewProfile = findViewById(R.id.btnNewProfile);

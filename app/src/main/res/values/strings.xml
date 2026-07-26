@@ -3,8 +3,8 @@
     <string name="app_name">Mi Perfil</string>
     <string name="camera_permission_title">Permiso requerido</string>
     <string name="camera_permission_reason">La app necesita permiso de cámara para simular la fotografía de tu perfil.</string>
-    <string name="camera_permission_granted">Permiso de cámara concedido.</string>
-    <string name="camera_permission_denied">No se puede acceder a la cámara sin el permiso correspondiente.</string>
+    <string name="camera_permission_granted">El usuario concedió el permiso para la cámara.</string>
+    <string name="camera_permission_denied">La aplicación no puede acceder a la cámara.</string>
     <string name="accept">Aceptar</string>
     <string name="cancel">Cancelar</string>
     <string name="required_field">Este campo es obligatorio</string>
@@ -18,5 +18,5 @@
     <string name="option_gallery">Elegir de Galería</string>
     <string name="photo_selected">Foto seleccionada con éxito.</string>
     <string name="no_photo_selected">Aun no se ha seleccionado ninguna foto.</string>
-    <string name="btn_select_photo">Seleccionar foto</string>
+    <string name="btn_take_photo">Tomar Foto</string>
 </resources>

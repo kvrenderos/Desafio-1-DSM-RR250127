@@ -3,13 +3,19 @@ package com.example.guia4;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,6 +36,33 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText edtBirthDate;
     private EditText edtAddress;
     private TextView txtCameraStatus;
+    private ImageView imgProfile;
+    private Uri selectedImageUri;
+
+    private final ActivityResultLauncher<Intent> cameraLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Bundle extras = result.getData().getExtras();
+                    Bitmap imageBitmap = (Bitmap) extras.get("data");
+                    imgProfile.setImageBitmap(imageBitmap);
+                    txtCameraStatus.setText(R.string.photo_selected);
+                    txtCameraStatus.setBackgroundResource(R.drawable.status_success);
+                }
+            }
+    );
+
+    private final ActivityResultLauncher<String> galleryLauncher = registerForActivityResult(
+            new ActivityResultContracts.GetContent(),
+            uri -> {
+                if (uri != null) {
+                    selectedImageUri = uri;
+                    imgProfile.setImageURI(uri);
+                    txtCameraStatus.setText(R.string.photo_selected);
+                    txtCameraStatus.setBackgroundResource(R.drawable.status_success);
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,38 +75,76 @@ public class RegisterActivity extends AppCompatActivity {
         edtBirthDate = findViewById(R.id.edtBirthDate);
         edtAddress = findViewById(R.id.edtAddress);
         txtCameraStatus = findViewById(R.id.txtCameraStatus);
+        imgProfile = findViewById(R.id.imgProfile);
         TextView btnTakePhoto = findViewById(R.id.btnTakePhoto);
         TextView btnSave = findViewById(R.id.btnSave);
 
-        btnTakePhoto.setOnClickListener(view -> requestCameraPermission());
+        btnTakePhoto.setOnClickListener(view -> showPhotoOptionsDialog());
         btnSave.setOnClickListener(view -> saveProfile());
     }
 
-    private void requestCameraPermission() {
+    private void showPhotoOptionsDialog() {
+        String[] options = {getString(R.string.option_camera), getString(R.string.option_gallery)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.select_photo_title)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        checkCameraPermission();
+                    } else {
+                        galleryLauncher.launch("image/*");
+                    }
+                })
+                .show();
+    }
+
+    private void checkCameraPermission() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
-            showCameraGranted();
-            return;
+            updateCameraStatus(true);
+            launchCamera();
+        } else {
+            requestCameraPermission();
         }
+    }
 
+    private void launchCamera() {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
+            cameraLauncher.launch(takePictureIntent);
+        }
+    }
+
+    private void requestCameraPermission() {
         if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA)) {
             new AlertDialog.Builder(this)
                     .setTitle(R.string.camera_permission_title)
                     .setMessage(R.string.camera_permission_reason)
-                    .setPositiveButton(R.string.accept, (dialog, which) -> launchCameraPermission())
+                    .setPositiveButton(R.string.accept, (dialog, which) -> launchPermissionRequest())
                     .setNegativeButton(R.string.cancel, null)
                     .show();
         } else {
-            launchCameraPermission();
+            launchPermissionRequest();
         }
     }
 
-    private void launchCameraPermission() {
+    private void launchPermissionRequest() {
         ActivityCompat.requestPermissions(
                 this,
                 new String[]{Manifest.permission.CAMERA},
                 REQUEST_CAMERA_PERMISSION
         );
+    }
+
+    private void updateCameraStatus(boolean granted) {
+        if (granted) {
+            txtCameraStatus.setText(R.string.camera_permission_granted);
+            txtCameraStatus.setBackgroundResource(R.drawable.status_success);
+            txtCameraStatus.setTextColor(ContextCompat.getColor(this, R.color.profile_primary));
+        } else {
+            txtCameraStatus.setText(R.string.camera_permission_denied);
+            txtCameraStatus.setBackgroundResource(R.drawable.status_error);
+            txtCameraStatus.setTextColor(ContextCompat.getColor(this, android.R.color.white));
+        }
     }
 
     private void saveProfile() {
@@ -116,6 +187,9 @@ public class RegisterActivity extends AppCompatActivity {
         intent.putExtra(SummaryActivity.EXTRA_PHONE, phone);
         intent.putExtra(SummaryActivity.EXTRA_BIRTH_DATE, birthDate);
         intent.putExtra(SummaryActivity.EXTRA_ADDRESS, address);
+        if (selectedImageUri != null) {
+            intent.putExtra(SummaryActivity.EXTRA_IMAGE_URI, selectedImageUri.toString());
+        }
         startActivity(intent);
     }
 
@@ -134,18 +208,6 @@ public class RegisterActivity extends AppCompatActivity {
         }
     }
 
-    private void showCameraGranted() {
-        txtCameraStatus.setText(R.string.camera_permission_granted);
-        txtCameraStatus.setBackgroundResource(R.drawable.status_success);
-        Toast.makeText(this, R.string.camera_permission_granted, Toast.LENGTH_SHORT).show();
-    }
-
-    private void showCameraDenied() {
-        txtCameraStatus.setText(R.string.camera_permission_denied);
-        txtCameraStatus.setBackgroundResource(R.drawable.status_error);
-        Toast.makeText(this, R.string.camera_permission_denied, Toast.LENGTH_SHORT).show();
-    }
-
     @Override
     public void onRequestPermissionsResult(
             int requestCode,
@@ -155,9 +217,10 @@ public class RegisterActivity extends AppCompatActivity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_CAMERA_PERMISSION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                showCameraGranted();
+                updateCameraStatus(true);
+                launchCamera();
             } else {
-                showCameraDenied();
+                updateCameraStatus(false);
             }
         }
     }
