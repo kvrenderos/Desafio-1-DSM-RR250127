@@ -3,7 +3,7 @@
     <string name="app_name">Mi Perfil</string>
     <string name="camera_permission_title">Permiso requerido</string>
     <string name="camera_permission_reason">La app necesita permiso de cámara para simular la fotografía de tu perfil.</string>
-    <string name="camera_permission_granted">Permiso de cámara concedido. Foto lista para el perfil.</string>
+    <string name="camera_permission_granted">Permiso de cámara concedido.</string>
     <string name="camera_permission_denied">No se puede acceder a la cámara sin el permiso correspondiente.</string>
     <string name="accept">Aceptar</string>
     <string name="cancel">Cancelar</string>
@@ -12,4 +12,11 @@
     <string name="invalid_phone">Ingresa solo números, de 8 a 15 dígitos</string>
     <string name="invalid_date">Usa el formato dd/mm/aaaa</string>
     <string name="correct_form_errors">Revisa los datos marcados antes de continuar</string>
+
+    <string name="select_photo_title">Seleccionar Foto</string>
+    <string name="option_camera">Tomar Foto</string>
+    <string name="option_gallery">Elegir de Galería</string>
+    <string name="photo_selected">Foto seleccionada con éxito.</string>
+    <string name="no_photo_selected">Aun no se ha seleccionado ninguna foto.</string>
+    <string name="btn_select_photo">Seleccionar foto</string>
 </resources>

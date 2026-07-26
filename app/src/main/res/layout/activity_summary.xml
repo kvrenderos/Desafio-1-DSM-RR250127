@@ -15,13 +15,14 @@
         android:padding="20dp">
 
         <ImageView
+            android:id="@+id/imgSummaryProfile"
             android:layout_width="92dp"
             android:layout_height="92dp"
             android:background="@drawable/avatar_circle"
             android:contentDescription="@string/app_name"
-            android:padding="22dp"
-            android:src="@drawable/ic_profile"
-            android:tint="@color/profile_primary" />
+            android:padding="0dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_profile" />
 
         <TextView
             android:layout_width="match_parent"
